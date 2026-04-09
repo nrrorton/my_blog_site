@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Blog Application</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My Personal Blog</h1>
+            <p class="tagline">Stories, thoughts, and ideas</p>
+        </header>
+
+        <nav class="navigation">
+            <button class="nav-btn active" id="viewBtn" onclick="showView('view')">View Blog Posts</button>
+            <button class="nav-btn" id="createBtn" onclick="showView('create')">Create New Post</button>
+        </nav>
+
+        <!-- View Blog Posts Section -->
+        <section id="viewSection" class="content-section active">
+            <div class="section-header">
+                <h2>Blog Posts</h2>
+            </div>
+            <div id="blogPostsList" class="blog-posts-container"></div>
+            <p id="emptyMessage" class="empty-message">No blog posts yet. Create your first one!</p>
+        </section>
+
+        <!-- Create/Edit Post Section -->
+        <section id="createSection" class="content-section">
+            <div class="form-container">
+                <h2 id="formTitle">Create New Blog Post</h2>
+                <form id="blogForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="title">Post Title *</label>
+                        <input type="text" id="title" name="title" required placeholder="Enter post title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="author">Author *</label>
+                        <input type="text" id="author" name="author" required placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">Post Content *</label>
+                        <textarea id="content" name="content" required placeholder="Write your post content here..." rows="10"></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Create Post</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear</button>
+                    </div>
+                </form>
+                <div id="formMessage" class="message"></div>
+            </div>
+        </section>
+
+        <!-- Blog Post Detail Section -->
+        <section id="detailSection" class="content-section">
+            <div class="detail-container">
+                <button class="back-btn" onclick="showView('view')">← Back to Posts</button>
+                <div id="postDetail"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal for Edit -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h2>Edit Blog Post</h2>
+            <form id="editForm" onsubmit="handleEditSubmit(event)">
+                <input type="hidden" id="editId" name="editId">
+                
+                <div class="form-group">
+                    <label for="editTitle">Post Title *</label>
+                    <input type="text" id="editTitle" name="editTitle" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editAuthor">Author *</label>
+                    <input type="text" id="editAuthor" name="editAuthor" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editContent">Post Content *</label>
+                    <textarea id="editContent" name="editContent" required rows="10"></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Update Post</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

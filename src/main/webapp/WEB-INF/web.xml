@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>Personal Blog Application</display-name>
+
+    <!-- Blog List Servlet -->
+    <servlet>
+        <servlet-name>BlogListServlet</servlet-name>
+        <servlet-class>com.blog.servlet.BlogListServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BlogListServlet</servlet-name>
+        <url-pattern>/blog/list</url-pattern>
+    </servlet-mapping>
+
+    <!-- Blog Create Servlet -->
+    <servlet>
+        <servlet-name>BlogCreateServlet</servlet-name>
+        <servlet-class>com.blog.servlet.BlogCreateServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BlogCreateServlet</servlet-name>
+        <url-pattern>/blog/create</url-pattern>
+    </servlet-mapping>
+
+    <!-- Blog Edit Servlet -->
+    <servlet>
+        <servlet-name>BlogEditServlet</servlet-name>
+        <servlet-class>com.blog.servlet.BlogEditServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BlogEditServlet</servlet-name>
+        <url-pattern>/blog/edit</url-pattern>
+    </servlet-mapping>
+
+    <!-- Blog Delete Servlet -->
+    <servlet>
+        <servlet-name>BlogDeleteServlet</servlet-name>
+        <servlet-class>com.blog.servlet.BlogDeleteServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BlogDeleteServlet</servlet-name>
+        <url-pattern>/blog/delete</url-pattern>
+    </servlet-mapping>
+
+    <!-- Blog Details Servlet -->
+    <servlet>
+        <servlet-name>BlogDetailsServlet</servlet-name>
+        <servlet-class>com.blog.servlet.BlogDetailsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BlogDetailsServlet</servlet-name>
+        <url-pattern>/blog/details</url-pattern>
+    </servlet-mapping>
+
+    <!-- Welcome file -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- Session timeout in minutes -->
+    <session-config>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+    </session-config>
+</web-app>
