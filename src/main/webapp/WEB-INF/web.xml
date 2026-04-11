@@ -13,7 +13,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>BlogListServlet</servlet-name>
-        <url-pattern>/blog/list</url-pattern>
+        <url-pattern>/list</url-pattern>
     </servlet-mapping>
 
     <!-- Blog Create Servlet -->
@@ -23,7 +23,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>BlogCreateServlet</servlet-name>
-        <url-pattern>/blog/create</url-pattern>
+        <url-pattern>/create</url-pattern>
     </servlet-mapping>
 
     <!-- Blog Edit Servlet -->
@@ -33,7 +33,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>BlogEditServlet</servlet-name>
-        <url-pattern>/blog/edit</url-pattern>
+        <url-pattern>/edit</url-pattern>
     </servlet-mapping>
 
     <!-- Blog Delete Servlet -->
@@ -43,7 +43,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>BlogDeleteServlet</servlet-name>
-        <url-pattern>/blog/delete</url-pattern>
+        <url-pattern>/delete</url-pattern>
     </servlet-mapping>
 
     <!-- Blog Details Servlet -->
@@ -53,7 +53,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>BlogDetailsServlet</servlet-name>
-        <url-pattern>/blog/details</url-pattern>
+        <url-pattern>/details</url-pattern>
     </servlet-mapping>
 
     <!-- Welcome file -->

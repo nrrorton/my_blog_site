@@ -1,14 +1,15 @@
 package com.blog.servlet;
 
-import com.blog.dao.BlogPostDAO;
-import com.blog.model.BlogPost;
+import java.io.IOException;
+import java.sql.SQLException;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
-import java.sql.SQLException;
+
+import com.blog.dao.BlogPostDAO;
+import com.blog.model.BlogPost;
 
 public class BlogCreateServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;

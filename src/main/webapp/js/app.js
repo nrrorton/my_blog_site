@@ -149,14 +149,14 @@ function handleFormSubmit(event) {
     submitBtn.disabled = true;
     submitBtn.textContent = 'Creating...';
 
-    const formData = new FormData();
-    formData.append('title', title);
-    formData.append('content', content);
-    formData.append('author', author);
+    const params = new URLSearchParams();
+    params.append('title', title);
+    params.append('content', content);
+    params.append('author', author);
 
     fetch(`${API_BASE}/create`, {
         method: 'POST',
-        body: formData
+        body: params
     })
     .then(response => response.json())
     .then(data => {
@@ -220,16 +220,16 @@ function handleEditSubmit(event) {
         return;
     }
 
-    const formData = new FormData();
-    formData.append('id', id);
-    formData.append('title', title);
-    formData.append('content', content);
-    formData.append('author', author);
-    formData.append('_method', 'PUT');
+    const params = new URLSearchParams();
+    params.append('id', id);
+    params.append('title', title);
+    params.append('content', content);
+    params.append('author', author);
+    params.append('_method', 'PUT');
 
     fetch(`${API_BASE}/edit`, {
         method: 'POST',
-        body: formData
+        body: params
     })
     .then(response => response.json())
     .then(data => {

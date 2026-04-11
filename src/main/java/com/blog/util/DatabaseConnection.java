@@ -5,18 +5,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
-    
-    // Database configuration - you can set these as environment variables for Azure
+
     private static final String DB_DRIVER = "com.mysql.cj.jdbc.Driver";
-    private static final String DB_URL = System.getenv("DB_URL") != null 
-        ? System.getenv("DB_URL") 
-        : "jdbc:mysql://localhost:3306/blog_db";
-    private static final String DB_USER = System.getenv("DB_USER") != null 
-        ? System.getenv("DB_USER") 
-        : "root";
-    private static final String DB_PASSWORD = System.getenv("DB_PASSWORD") != null 
-        ? System.getenv("DB_PASSWORD") 
-        : "password";
 
     static {
         try {
@@ -28,8 +18,18 @@ public class DatabaseConnection {
     }
 
     public static Connection getConnection() throws SQLException {
+        String url = System.getenv("DB_URL") != null
+            ? System.getenv("DB_URL")
+            : "jdbc:mysql://localhost:3306/blog_db";
+        String user = System.getenv("DB_USER") != null
+            ? System.getenv("DB_USER")
+            : "root";
+        String password = System.getenv("DB_PASSWORD") != null
+            ? System.getenv("DB_PASSWORD")
+            : "password";
+
         try {
-            return DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+            return DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {
             System.err.println("Failed to connect to database: " + e.getMessage());
             throw e;
