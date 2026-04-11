@@ -1,7 +1,5 @@
 // API Base Path
-const API_BASE = window.location.pathname.includes('/blog/') 
-    ? window.location.origin + '/blog'
-    : '/blog';
+const API_BASE = '';
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', function() {
